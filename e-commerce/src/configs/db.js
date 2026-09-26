@@ -9,7 +9,7 @@ const connectDB = async () => {
     await mongoose.connect(url)
     console.log("MongoDB connected successfully");
     } catch (error) {
-      console.error( error);
+      console.log( error);
       process.exit(1);
     }
 };

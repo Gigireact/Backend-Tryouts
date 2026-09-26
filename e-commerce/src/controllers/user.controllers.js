@@ -1,6 +1,7 @@
 const User = require("../models/user.models");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const sendEmail = require("../helpers/email");
 require("dotenv").config();
 
 const signUp = async (req, res) => {
@@ -57,6 +58,17 @@ const login = async (req, res) => {
         expiresIn: "1h",
       },
     );
+    await sendEmail(
+      user.email,
+      "Login Notification",
+      "login-notification",
+      {
+        firstName: user.firstName,
+        email: user.email,
+        date: new Date().toLocaleString(),
+        year: new Date().getFullYear(),
+      }
+    );
 
     return res
       .status(200)
@@ -64,7 +76,6 @@ const login = async (req, res) => {
         message: "Login successful",
         user: user,
         token: token,
-        refreshToken: refreshToken,
       });
   } catch (error) {
     console.error(error);
@@ -85,12 +96,21 @@ const sendOtp = async (req, res) => {
     user.otpExpiresAt = otpExpiresAt;
     await user.save();
 
+    await sendEmail(
+      user.email,
+      "Your OTP Code",
+      "otp",
+      {
+        firstName: user.firstName,
+        otp: otp,
+        year: new Date().getFullYear(),
+      }
+    );
+
     res
       .status(200)
       .json({
         message: "OTP sent successfully",
-        otp: otp,
-        otpExpiresAt: otpExpiresAt,
       });
   } catch (error) {
     console.error(error);
@@ -143,12 +163,22 @@ const resendOtp = async (req, res) => {
     user.otp = otp;
     user.otpExpiresAt = otpExpiresAt;
     await user.save();
+
+    await sendEmail(
+      user.email,
+      "Your OTP Code",
+      "otp",
+      {
+        firstName: user.firstName,
+        otp: otp,
+        year: new Date().getFullYear(),
+      }
+    );
+
     return res
       .status(200)
       .json({
         message: "OTP resent successfully",
-        otp: otp,
-        otpExpiresAt: otpExpiresAt,
       });
   } catch (error) {
     console.error(error);
@@ -168,12 +198,22 @@ const forgotPassword = async (req, res) => {
     user.otp = otp;
     user.otpExpiresAt = otpExpiresAt;
     await user.save();
+
+    await sendEmail(
+      user.email,
+      "Your OTP Code",
+      "otp",
+      {
+        firstName: user.firstName,
+        otp: otp,
+        year: new Date().getFullYear(),
+      }
+    );
+
     return res
       .status(200)
       .json({
         message: "OTP sent successfully",
-        otp: otp,
-        otpExpiresAt: otpExpiresAt,
       });
   } catch (error) {
     console.error(error);
@@ -203,6 +243,18 @@ const resetPassword = async (req, res) => {
     user.otpExpiresAt = null;
 
     await user.save();
+
+    await sendEmail(
+      user.email,
+      "Password Reset Successful",
+      "password-reset",
+      {
+        firstName: user.firstName,
+        email: user.email,
+        date: new Date().toLocaleString(),
+        year: new Date().getFullYear(),
+      }
+    );
 
     res.status(200).json({
       message: "Password reset successfully",
