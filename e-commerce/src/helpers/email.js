@@ -2,28 +2,28 @@ const nodemailer = require("nodemailer");
 const ejs = require("ejs");
 const path = require("path");
 
-const sendEmail = async (to, subject, template, data) => {
-    const transporter = nodemailer.createTransport({
-        host: process.env.EMAIL_HOST,
-        port: process.env.EMAIL_PORT,
-        secure: true, 
-        auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASSWORD,
-        },
-    });
+const templatesDir = path.join(__dirname, "../templates");
 
-    const templatePath = path.join(__dirname, "..", "templates", `${template}.ejs`);
-    const html = await ejs.renderFile(templatePath, data);
+const sendEmail = async ({ to, subject, template, data, text }) => {
+  const html = await ejs.renderFile(path.join(templatesDir, `${template}.ejs`), data);
 
-    const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: to,
-        subject: subject,
-        html: html,
-    };
+  const transporter = nodemailer.createTransport({
+    host: process.env.EMAIL_HOST,
+    port: process.env.EMAIL_PORT,
+    secure: true,
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASSWORD,
+    },
+  });
 
-    await transporter.sendMail(mailOptions);
+  await transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to,
+    subject,
+    html,
+    text,
+  });
 };
 
 module.exports = sendEmail;
