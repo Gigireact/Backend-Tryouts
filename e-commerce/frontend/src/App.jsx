@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { clearToken, getToken } from "./auth";
 import Layout from "./components/Layout";
@@ -13,6 +13,7 @@ import Signup from "./pages/Signup";
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const location = useLocation();
 
   useEffect(() => {
     const token = getToken();
@@ -30,6 +31,7 @@ export default function App() {
   return (
     <Layout user={user} onLogout={() => setUser(null)}>
       <SmoothScroll />
+      <div key={location.pathname} className="route">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
@@ -38,6 +40,7 @@ export default function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/auth/callback" element={<AuthCallback onLogin={setUser} />} />
       </Routes>
+      </div>
     </Layout>
   );
 }

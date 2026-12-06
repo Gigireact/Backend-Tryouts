@@ -12,6 +12,7 @@ export default function Layout({ user, onLogout, children }) {
 
   return (
     <div className="app">
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="nav">
         <div className="nav-inner">
           <Link to="/" className="mark">

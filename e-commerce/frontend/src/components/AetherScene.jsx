@@ -35,22 +35,16 @@ export default function AetherScene() {
       aria-label="Gold knot inside a wireframe ring"
     >
       <defs>
-        <radialGradient id="aether-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#e4c27a" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#e4c27a" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="aether-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#f6e2b0" />
-          <stop offset="50%" stopColor="#e4c27a" />
+          <stop offset="50%" stopColor="#c8a46a" />
           <stop offset="100%" stopColor="#8a6a2b" />
         </linearGradient>
       </defs>
 
-      <circle r="240" fill="url(#aether-glow)" />
-
       <g className="scene-ring">
-        <polygon points={toPoints(outer)} fill="none" stroke="#8ec9d6" strokeOpacity="0.32" />
-        <polygon points={toPoints(inner)} fill="none" stroke="#8ec9d6" strokeOpacity="0.22" />
+        <polygon points={toPoints(outer)} fill="none" stroke="#8a8374" strokeOpacity="0.32" />
+        <polygon points={toPoints(inner)} fill="none" stroke="#8a8374" strokeOpacity="0.22" />
         {outer.map(([x, y], i) => (
           <line
             key={i}
@@ -58,7 +52,7 @@ export default function AetherScene() {
             y1={y}
             x2={inner[i][0]}
             y2={inner[i][1]}
-            stroke="#8ec9d6"
+            stroke="#8a8374"
             strokeOpacity="0.22"
           />
         ))}
