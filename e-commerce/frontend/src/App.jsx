@@ -20,7 +20,7 @@ export default function App() {
     if (!token) {
       return;
     }
-    api("/api/v1/user/me", { token })
+    api("/user/me", { token })
       .then((data) => setUser(data.user))
       .catch(() => {
         clearToken();

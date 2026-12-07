@@ -22,7 +22,7 @@ export default function Signup() {
     event.preventDefault();
     setError("");
     try {
-      const data = await api("/api/v1/user/signup", { method: "POST", body: form });
+      const data = await api("/user/signup", { method: "POST", body: form });
       setCreated(true);
       setMessage(data.message);
     } catch (err) {
@@ -34,7 +34,7 @@ export default function Signup() {
     event.preventDefault();
     setError("");
     try {
-      const data = await api("/api/v1/user/verify-otp", {
+      const data = await api("/user/verify-otp", {
         method: "POST",
         body: { email: form.email, otp },
       });
@@ -93,7 +93,7 @@ export default function Signup() {
           </button>
         </form>
       )}
-      <a className="button ghost" href={`${API_URL}/api/v1/auth/google`}>
+      <a className="button ghost" href={`${API_URL}/auth/google`}>
         Continue with Google
       </a>
     </section>

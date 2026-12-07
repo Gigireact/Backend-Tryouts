@@ -19,7 +19,7 @@ export default function Login({ onLogin }) {
     event.preventDefault();
     setError("");
     try {
-      const data = await api("/api/v1/user/login", { method: "POST", body: form });
+      const data = await api("/user/login", { method: "POST", body: form });
       setToken(data.token);
       onLogin(data.user);
       navigate("/");
@@ -52,7 +52,7 @@ export default function Login({ onLogin }) {
           Continue
         </button>
       </form>
-      <a className="button ghost" href={`${API_URL}/api/v1/auth/google`}>
+      <a className="button ghost" href={`${API_URL}/auth/google`}>
         Continue with Google
       </a>
       <p className="muted">
